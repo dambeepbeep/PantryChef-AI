@@ -2,6 +2,7 @@ import { cookies } from 'next/headers';
 import { timingSafeEqual } from 'node:crypto';
 import { exchangeSession, InvalidSession } from '@/lib/firebase/session-service';
 import { firebaseCookieOptions, firebaseSessionCookie } from '@/lib/firebase/cookies';
+
 export async function POST(request: Request) {
   if (request.headers.get('origin') !== new URL(request.url).origin) return Response.json({ error: 'Request not allowed.' }, { status: 403 });
   let body;
@@ -15,6 +16,11 @@ export async function POST(request: Request) {
     return Response.json({ success: true }, { headers: { 'Cache-Control': 'no-store' } });
   } catch (error) {
     const code = error && typeof error === 'object' && 'code' in error ? String(error.code) : '';
+    console.error('Firebase session exchange failed', {
+      code: code || 'unknown',
+      name: error instanceof Error ? error.name : typeof error,
+      message: error instanceof Error ? error.message : 'Non-Error failure',
+    });
     const invalid = error instanceof InvalidSession || ['auth/id-token-expired', 'auth/id-token-revoked', 'auth/invalid-id-token', 'auth/argument-error'].includes(code);
     return Response.json({ error: invalid ? 'Please sign in again.' : 'Sign-in service is unavailable. Please try signing in again.' }, { status: invalid ? 401 : 503 });
   }
