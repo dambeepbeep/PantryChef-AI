@@ -1,3 +1,4 @@
+import "server-only";
 import { z, type SafeParseReturnType } from "zod";
 
 const serverEnvSchema = z.object({

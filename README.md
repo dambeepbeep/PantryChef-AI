@@ -4,7 +4,7 @@ PantryChef AI is a local Next.js application that helps users create recipes fro
 
 ## Requirements
 
-- Node.js 24 LTS or newer
+- Node.js 22.12 or newer
 - A Gemini API key, stored only in a local `.env` file
 
 ## Setup
