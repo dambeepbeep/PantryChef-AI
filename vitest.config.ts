@@ -10,6 +10,7 @@ export default defineConfig({
     }
   },
   test: {
+    env: { NEXT_PUBLIC_APP_BACKEND: 'sqlite' },
     environment: "jsdom",
     globals: true,
     setupFiles: ["./tests/setup.ts"]

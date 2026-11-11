@@ -1,6 +1,9 @@
 .worktrees/
 .superpowers/
+.tools/
+.taste-skill/
 node_modules/
+src/generated/
 .next/
 .env
 .env.local

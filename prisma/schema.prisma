@@ -1,0 +1,99 @@
+generator client {
+  provider = "prisma-client"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "sqlite"
+}
+
+model User {
+  id           Int          @id @default(autoincrement())
+  email        String       @unique
+  passwordHash String
+  displayName  String
+  language     String       @default("en")
+  createdAt    DateTime     @default(now())
+  pantryItems  PantryItem[]
+  recipes      Recipe[]
+  favourites   Favourite[]
+
+  @@map("users")
+}
+
+model PantryItem {
+  id             Int      @id @default(autoincrement())
+  userId         Int
+  name           String
+  normalizedName String
+  createdAt      DateTime @default(now())
+  user           User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, normalizedName])
+  @@map("pantry_items")
+}
+
+model Recipe {
+  id                  Int                @id @default(autoincrement())
+  userId              Int
+  parentRecipeId      Int?
+  mode                String
+  remixType           String?
+  requestedCuisine    String?
+  language            String
+  title               String
+  story               String
+  diet                String
+  allergies           String
+  constraints         String
+  servings            Int
+  difficulty          String
+  cookMinutes         Int
+  caloriesPerServing  Int
+  chefTips            String
+  createdAt           DateTime           @default(now())
+  user                User               @relation(fields: [userId], references: [id], onDelete: Cascade)
+  parentRecipe        Recipe?            @relation("RecipeRemixes", fields: [parentRecipeId], references: [id], onDelete: Cascade)
+  remixes             Recipe[]           @relation("RecipeRemixes")
+  ingredients         RecipeIngredient[]
+  steps               RecipeStep[]
+  favourites          Favourite[]
+
+  @@index([userId, createdAt])
+  @@index([parentRecipeId])
+  @@map("recipes")
+}
+
+model RecipeIngredient {
+  id         Int     @id @default(autoincrement())
+  recipeId   Int
+  name       String
+  quantity   String
+  substitution String?
+  isFromUser Boolean
+  recipe     Recipe  @relation(fields: [recipeId], references: [id], onDelete: Cascade)
+
+  @@map("recipe_ingredients")
+}
+
+model RecipeStep {
+  id         Int    @id @default(autoincrement())
+  recipeId   Int
+  stepNumber Int
+  instruction String
+  recipe     Recipe @relation(fields: [recipeId], references: [id], onDelete: Cascade)
+
+  @@unique([recipeId, stepNumber])
+  @@map("recipe_steps")
+}
+
+model Favourite {
+  userId    Int      @map("user_id")
+  recipeId  Int      @map("recipe_id")
+  savedAt   DateTime @default(now()) @map("saved_at")
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  recipe    Recipe   @relation(fields: [recipeId], references: [id], onDelete: Cascade)
+
+  @@id([userId, recipeId])
+  @@map("favourites")
+}
