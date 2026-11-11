@@ -1,6 +1,7 @@
 .worktrees/
 .superpowers/
 node_modules/
+src/generated/
 .next/
 .env
 .env.local
