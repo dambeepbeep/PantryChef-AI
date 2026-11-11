@@ -1,2 +1,12 @@
 .worktrees/
 .superpowers/
+node_modules/
+.next/
+.env
+.env.local
+*.db
+*.db-journal
+coverage/
+playwright-report/
+test-results/
+*.tsbuildinfo
