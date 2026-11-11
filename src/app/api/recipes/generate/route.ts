@@ -18,6 +18,7 @@ export async function POST(request: Request) {
     return Response.json(await saveRecipe(user.id, parsed.data, recipe), { status: 201 });
   } catch (error) {
     const code = error && typeof error === 'object' && 'code' in error ? error.code : undefined;
+    if (code === 'PROVIDER_UNAVAILABLE') return Response.json({ error: 'Recipe service is busy. Please try again shortly.' }, { status: 503 });
     const message = code === 'NOT_CONFIGURED' ? 'Add your Gemini API key and model to the local .env file to start cooking.' : 'We couldn’t create a valid recipe right now. Please try again.';
     return Response.json({ error: message }, { status: code === 'NOT_CONFIGURED' ? 503 : 502 });
   }

@@ -20,6 +20,24 @@ Run commands from this implementation worktree, not the parent documentation-onl
 
 Firebase Admin initializes lazily; the production build does not require cloud access. Firestore client rules remain deny-all; server services verify sessions and scope records under `users/{uid}`. The app does not enable Analytics, Storage, phone authentication or billing upgrades.
 
+## Share a private test deployment with Vercel
+
+1. Keep the GitHub repository private and never commit `.env`, a service-account JSON file, or a Gemini key.
+2. In Firebase Console, open **Project settings** > **Service accounts** > **Generate new private key**. Download the JSON file and keep it private.
+3. In Vercel, select **Add New** > **Project**, import this GitHub repository, and choose the Next.js framework preset.
+4. Before the first deployment, open **Project Settings** > **Environment Variables**. Add the following values to both **Production** and **Preview**:
+
+   - `NEXT_PUBLIC_APP_BACKEND=firebase`
+   - `NEXT_PUBLIC_FIREBASE_PROJECT_ID`, `NEXT_PUBLIC_FIREBASE_AUTH_DOMAIN`, `NEXT_PUBLIC_FIREBASE_API_KEY`, and `NEXT_PUBLIC_FIREBASE_APP_ID` from the local `.env` file
+   - `GEMINI_API_KEY` and `GEMINI_MODEL` from the local `.env` file
+   - `SESSION_SECRET` from the local `.env` file
+   - `FIREBASE_SERVICE_ACCOUNT_JSON`: paste the complete contents of the downloaded Firebase JSON file as one value
+
+   The `FIREBASE_SERVICE_ACCOUNT_JSON`, `GEMINI_API_KEY`, and `SESSION_SECRET` values are secrets. Do not put any of them in a `NEXT_PUBLIC_` variable, GitHub, screenshots, or chat.
+5. Deploy the project. Vercel displays a URL such as `pantrychef-ai.vercel.app`.
+6. In Firebase Console, open **Authentication** > **Settings** > **Authorized domains**, add the Vercel domain without `https://`, and save.
+7. Return to Vercel and redeploy after changing any environment variable. Test registration, login, and recipe generation from the Vercel URL before sharing it.
+
 ## Commands
 
 ```powershell
