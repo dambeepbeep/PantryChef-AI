@@ -26,7 +26,7 @@
     "firebase": "12.6.0",
     "firebase-admin": "14.5.0",
     "framer-motion": "12.23.12",
-    "next": "15.5.0",
+    "next": "15.5.9",
     "react": "19.1.1",
     "react-dom": "19.1.1",
     "server-only": "^0.0.1",
