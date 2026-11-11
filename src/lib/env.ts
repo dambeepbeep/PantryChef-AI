@@ -13,7 +13,7 @@ type ServerEnvInput = z.input<typeof serverEnvSchema>;
 
 /** Server-only environment validation. Never import this module from a client component. */
 export function validateServerEnv(
-  env: NodeJS.ProcessEnv
+  env: Record<string, string | undefined>
 ): SafeParseReturnType<ServerEnvInput, ServerEnv> {
   return serverEnvSchema.safeParse(env);
 }
