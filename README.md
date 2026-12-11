@@ -56,6 +56,16 @@ Because it is a single-stack Next.js web app with a local SQLite database, it ru
 
 ---
 
+## 🚀 Live Demo
+
+Try PantryChef AI live — no setup required:
+
+**👉 https://pantry-chef-ai-nu.vercel.app/**
+
+Register an account, add ingredients from your pantry, and generate a recipe with the Google Gemini API.
+
+---
+
 ## ✨ Features
 
 - **🔐 Register & login** — email and password authentication with bcrypt-hashed passwords and signed session cookies.
@@ -273,7 +283,17 @@ The following are planned improvements, not yet implemented:
 
 ## ⚡ Quick Start
 
-### Prerequisites
+### 🚀 Try the live demo
+
+No setup needed — try it right now:
+
+**https://pantry-chef-ai-nu.vercel.app/**
+
+Register, add ingredients, and generate a recipe with the Google Gemini API.
+
+### 🛠️ Run it locally
+
+#### Prerequisites
 
 - **Node.js 20 or newer** (check with `node -v`)
 - **npm** (comes with Node.js)
