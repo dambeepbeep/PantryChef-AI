@@ -55,12 +55,17 @@ fieldset { border: 0; padding: 0; margin: 0; min-width: 0; }
 .kitchen-note { margin: 24px 0; padding: 20px; background: var(--ground); border-radius: 8px; }
 h3 { font-size: 16px; font-weight: 600; margin: 24px 0 12px; } .kitchen-note h3 { margin-top: 0; }
 .safety-note { margin: 16px 0; padding: 16px 20px; background: var(--ground); border: 1px solid var(--negative); border-radius: 8px; } .safety-note h3 { margin: 0 0 8px; color: var(--negative); } .safety-note p { margin: 0 0 8px; font-size: 14px; } .safety-note p:last-child { margin: 0; }
+.saved-recipe { max-width: 720px; } nav a[aria-current] { font-weight: 600; }
+.recipe-views { display: flex; gap: 8px; margin: 0 0 16px; } .recipe-views a { text-decoration: none; border-radius: 999px; padding: 10px 20px; } .recipe-views a[aria-current] { background: var(--surface); }
+.canvas > a, .canvas .panel > a, .recipe-list a, .recipe-paging a { color: var(--accent); text-decoration: underline; }
+.recipe-list { list-style: none; padding: 0; margin: 0; } .recipe-list li { display: grid; gap: 4px; padding: 16px 0; border-bottom: 1px solid var(--control); overflow-wrap: anywhere; } .recipe-list a { font-size: 18px; font-weight: 500; } .recipe-list .muted { font-size: 14px; }
+.recipe-paging { display: flex; gap: 24px; margin-top: 24px; } .favourite { margin: 0 0 16px; } .favourite .error { margin: 8px 0 0; }
 .recipe-meta { color: var(--muted); font-variant-numeric: tabular-nums; }
 .recipe-ingredients { list-style: none; padding: 0; } .recipe-ingredients li { display: flex; justify-content: space-between; gap: 16px; padding: 10px 0; }
 .recipe-ingredients small { display: block; color: var(--muted); } .recipe-ingredients li > span:last-child { text-align: right; }
-.recipe-method { padding-left: 24px; } .recipe-method li { padding: 0 0 16px 8px; }
+.recipe-method { padding-left: 24px; list-style: decimal; } .recipe-method li { padding: 0 0 16px 8px; }
 .generation-status { animation: cooking-pulse 1.5s ease-in-out infinite alternate; } @keyframes cooking-pulse { to { opacity: .6; } }
-@media (max-width: 1100px) { .workspace { display: block; } .workspace aside { padding: 16px; display: flex; align-items: center; flex-wrap: wrap; gap: 16px; } .workspace aside p { margin: 0; } .workspace nav { margin: 0; } }
+@media (max-width: 1100px) { .workspace { display: block; } .workspace aside { padding: 16px; display: flex; align-items: center; flex-wrap: wrap; gap: 16px; } .workspace aside p { margin: 0; } .workspace aside nav { margin: 0; display: flex; flex-wrap: wrap; } }
 @media (max-width: 700px) { .kitchen-grid { grid-template-columns: 1fr; } .panel { padding: 20px; } }
 @media (max-width: 768px) {
   .auth-shell { display: block; padding: 20px; } .auth-intro { padding: 24px; gap: 32px; }
