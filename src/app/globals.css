@@ -54,6 +54,7 @@ fieldset { border: 0; padding: 0; margin: 0; min-width: 0; }
 .span-all { grid-column: 1 / -1; } .generator .muted { font-size: 14px; }
 .kitchen-note { margin: 24px 0; padding: 20px; background: var(--ground); border-radius: 8px; }
 h3 { font-size: 16px; font-weight: 600; margin: 24px 0 12px; } .kitchen-note h3 { margin-top: 0; }
+.safety-note { margin: 16px 0; padding: 16px 20px; background: var(--ground); border: 1px solid var(--negative); border-radius: 8px; } .safety-note h3 { margin: 0 0 8px; color: var(--negative); } .safety-note p { margin: 0 0 8px; font-size: 14px; } .safety-note p:last-child { margin: 0; }
 .recipe-meta { color: var(--muted); font-variant-numeric: tabular-nums; }
 .recipe-ingredients { list-style: none; padding: 0; } .recipe-ingredients li { display: flex; justify-content: space-between; gap: 16px; padding: 10px 0; }
 .recipe-ingredients small { display: block; color: var(--muted); } .recipe-ingredients li > span:last-child { text-align: right; }

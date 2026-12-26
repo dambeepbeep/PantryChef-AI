@@ -1,4 +1,5 @@
 import { z } from 'zod';
+import type { SafetyChecks } from './safety';
 const text = z.string().trim().min(1).max(300);
 export function normalizeIngredients(values: string[]) {
   return [...new Set(values.flatMap(value => value.split(',')).map(value => value.trim().toLowerCase()).filter(Boolean))];
@@ -22,4 +23,4 @@ export const recipeOutput = z.object({
 export type GenerateRecipeInput = z.infer<typeof generateInput>;
 export type RecipeOutput = z.infer<typeof recipeOutput>;
 export function parseRecipeOutput(value: unknown) { return recipeOutput.parse(value); }
-export type RecipeDetail = RecipeOutput & { id: number | string; servings: number; language: string; createdAt: string };
+export type RecipeDetail = RecipeOutput & { id: number | string; servings: number; language: string; createdAt: string; safety?: SafetyChecks };

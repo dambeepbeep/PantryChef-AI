@@ -1,5 +1,5 @@
 import { fileURLToPath } from "node:url";
-import { defineConfig } from "vitest/config";
+import { configDefaults, defineConfig } from "vitest/config";
 import tsconfigPaths from "vite-tsconfig-paths";
 
 export default defineConfig({
@@ -12,6 +12,8 @@ export default defineConfig({
   test: {
     env: { NEXT_PUBLIC_APP_BACKEND: 'sqlite' },
     environment: "jsdom",
+    // Other checkouts of this project have their own copies of the tests.
+    exclude: [...configDefaults.exclude, "**/.worktrees/**", "tests/e2e/**"],
     globals: true,
     setupFiles: ["./tests/setup.ts"]
   }
