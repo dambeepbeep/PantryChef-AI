@@ -1,12 +1,13 @@
 import React from 'react';
 import { cleanup, fireEvent, render, screen } from '@testing-library/react';
 import { afterEach, beforeEach, expect, it, vi } from 'vitest';
-const mocks = vi.hoisted(() => ({ replace: vi.fn(), reset: vi.fn(), firebase: true }));
-vi.mock('next/navigation', () => ({ useRouter: () => ({ push: vi.fn(), replace: mocks.replace, refresh: vi.fn() }) }));
+const mocks = vi.hoisted(() => ({ replace: vi.fn(), reset: vi.fn(), resend: vi.fn(), refresh: vi.fn(), firebase: true }));
+vi.mock('next/navigation', () => ({ useRouter: () => ({ push: vi.fn(), replace: mocks.replace, refresh: mocks.refresh }) }));
 vi.mock('@/lib/backend', () => ({ usingFirebase: () => mocks.firebase }));
-vi.mock('@/lib/firebase/client', () => ({ firebaseResetPassword: mocks.reset }));
+vi.mock('@/lib/firebase/client', () => ({ firebaseResetPassword: mocks.reset, firebaseResendVerification: mocks.resend }));
 import { AuthForm } from '@/components/auth/auth-form';
 import { DeleteAccountForm } from '@/components/auth/delete-account-form';
+import { ConfirmEmail } from '@/components/auth/confirm-email';
 import { ForgotPasswordForm } from '@/components/auth/forgot-password-form';
 beforeEach(() => { vi.resetAllMocks(); mocks.firebase = true; }); afterEach(() => { cleanup(); vi.unstubAllGlobals(); });
 const type = (label: string, value: string) => fireEvent.change(screen.getByLabelText(label), { target: { value } });
@@ -36,4 +37,15 @@ it('deletes with the password, and shows the reason when refused', async () => {
   expect(await screen.findByRole('alert')).toHaveTextContent('Password is incorrect.'); expect(mocks.replace).not.toHaveBeenCalled();
   fetch.mockResolvedValueOnce(Response.json({ success: true })); fireEvent.submit(screen.getByLabelText('Password').closest('form')!);
   await vi.waitFor(() => expect(mocks.replace).toHaveBeenCalledWith('/login?deleted=1'));
+});
+it('explains email confirmation, rechecks on request and resends with the password', async () => {
+  mocks.resend.mockResolvedValueOnce('sent'); render(<ConfirmEmail email="cook@example.com" />);
+  expect(screen.getByText(/cook@example.com/)).toBeInTheDocument();
+  fireEvent.click(screen.getByRole('button', { name: /I’ve confirmed/ })); expect(mocks.refresh).toHaveBeenCalledTimes(1);
+  type('Password', 'Pantry123'); fireEvent.submit(screen.getByLabelText('Password').closest('form')!);
+  expect(await screen.findByRole('status')).toHaveTextContent(/sent/i); expect(mocks.resend).toHaveBeenCalledWith('cook@example.com', 'Pantry123');
+  mocks.resend.mockRejectedValueOnce(new Error('Password is incorrect.')); fireEvent.submit(screen.getByLabelText('Password').closest('form')!);
+  expect(await screen.findByRole('alert')).toHaveTextContent('Password is incorrect.');
+  mocks.resend.mockResolvedValueOnce('confirmed'); fireEvent.submit(screen.getByLabelText('Password').closest('form')!);
+  await vi.waitFor(() => expect(mocks.refresh).toHaveBeenCalledTimes(2));
 });

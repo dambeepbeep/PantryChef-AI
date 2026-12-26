@@ -24,6 +24,12 @@ it('rejects revoked sessions but propagates infrastructure failures for retry', 
   deps.verifySessionCookie = async () => { throw new Error('network'); };
   await expect(readFirebaseSession('token', deps)).rejects.toThrow();
 });
+it('reports whether the email is confirmed from the live account, assuming not', async () => {
+  const deps = port(); await exchangeSession('id-token', deps, 1100);
+  expect(await readFirebaseSession('signed-cookie', deps)).toMatchObject({ emailVerified: false });
+  deps.getUser = async () => ({ uid: 'cook-a', email: 'cook@example.com', displayName: 'Cook', emailVerified: true });
+  expect(await readFirebaseSession('signed-cookie', deps)).toMatchObject({ emailVerified: true });
+});
 it('allows retry after profile provisioning fails without deleting the account', async () => {
   const deps = port(); const ensure = deps.ensureProfile;
   deps.ensureProfile = async () => { throw new Error('offline'); };

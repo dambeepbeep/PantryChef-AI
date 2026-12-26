@@ -22,7 +22,9 @@ export async function getSessionUser() {
   if (!token) return null;
   const id = await verifySession(token, process.env.SESSION_SECRET ?? '');
   if (id === null) return null;
-  return prisma.user.findUnique({ where: { id }, select: { id: true, email: true, displayName: true, language: true } });
+  const user = await prisma.user.findUnique({ where: { id }, select: { id: true, email: true, displayName: true, language: true } });
+  // The local SQLite fallback cannot send email, so it does not ask for confirmation.
+  return user && { ...user, emailVerified: true };
 }
 export async function requireUser() {
   const user = await getSessionUser();

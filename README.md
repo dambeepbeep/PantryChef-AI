@@ -38,7 +38,7 @@ It began as a project for the SDT 2143 Mini AI Hackathon at the German-Malaysian
 - **🌐 English or Bahasa Melayu recipes:** the recipe comes in the language you choose. The menus and buttons are in English only.
 - **📚 My recipes:** browse and reopen everything you've created.
 - **❤️ Favourites:** keep the recipes you like in one list.
-- **🔐 Your account:** sign in with email and password, reset a forgotten password, or delete your account and recipes.
+- **🔐 Your account:** sign up with a confirmed email, reset a forgotten password, or delete your account and recipes.
 - **🚦 Daily limits:** by default, 10 recipes per person and 50 across the whole app each day, to control AI costs.
 - **🔞 Adults only:** new users confirm they are 18 or older, as Google's Gemini API terms require.
 
@@ -128,7 +128,7 @@ You need **Node.js 22** and a [Gemini API key](https://aistudio.google.com/apike
 
 4. Open **http://localhost:3000**.
 
-Password reset emails and the app-wide daily limit need Firebase, so they don't work with SQLite. Never commit `.env`; Git already ignores it.
+Email confirmation, password reset and the app-wide daily limit need Firebase, so they don't apply with SQLite. Never commit `.env`; Git already ignores it.
 
 ### Using Firebase
 

@@ -11,6 +11,7 @@ export async function POST(request: Request) {
   if (!user) return Response.json({ error: 'Please sign in to generate a recipe.' }, { status: 401 });
   const origin = request.headers.get('origin');
   if (origin && origin !== new URL(request.url).origin) return Response.json({ error: 'Request not allowed.' }, { status: 403 });
+  if (!user.emailVerified) return Response.json({ error: 'Please confirm your email before creating a recipe. Refresh the page if you already have.' }, { status: 403 });
   let body;
   try { body = await request.json(); } catch { return Response.json({ error: 'Please check your ingredients and preferences.' }, { status: 400 }); }
   const parsed = generateInput.safeParse(body);
