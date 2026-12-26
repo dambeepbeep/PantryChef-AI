@@ -39,7 +39,8 @@ It began as a project for the SDT 2143 Mini AI Hackathon at the German-Malaysian
 - **📚 My recipes:** browse and reopen everything you've created.
 - **❤️ Favourites:** keep the recipes you like in one list.
 - **🔐 Your account:** sign in with email and password, reset a forgotten password, or delete your account and recipes.
-- **🚦 Daily limit:** 10 recipes per person per day by default, to protect the AI allowance.
+- **🚦 Daily limits:** by default, 10 recipes per person and 50 across the whole app each day, to control AI costs.
+- **🔞 Adults only:** new users confirm they are 18 or older, as Google's Gemini API terms require.
 
 > **Food safety:** the check works from a list of food names, so it can miss unusual foods, brand names and hidden ingredients. It can't confirm that food is halal-certified. Always read the label.
 
@@ -74,7 +75,8 @@ The live app uses **Firebase**. For local development you can use **SQLite** thr
 | `users/{uid}` | Name, email, language, date joined |
 | `users/{uid}/recipes/{recipeId}` | The recipe and the choices used to make it |
 | `users/{uid}/favourites/{recipeId}` | When it was added to favourites |
-| `users/{uid}/usage/{date}` | Recipes created that day |
+| `users/{uid}/usage/{date}` | Recipes that person created that day |
+| `usage/{date}` | Recipes created that day across the app |
 
 The SQLite tables are in [`prisma/schema.prisma`](prisma/schema.prisma). They include a pantry table that the app doesn't use yet.
 
@@ -126,7 +128,7 @@ You need **Node.js 22** and a [Gemini API key](https://aistudio.google.com/apike
 
 4. Open **http://localhost:3000**.
 
-Password reset emails need Firebase, so they aren't available with SQLite. Never commit `.env`; Git already ignores it.
+Password reset emails and the app-wide daily limit need Firebase, so they don't work with SQLite. Never commit `.env`; Git already ignores it.
 
 ### Using Firebase
 

@@ -25,6 +25,11 @@ it('offers a reset link on sign-in only', () => {
 it('links the privacy note before someone creates an account', () => {
   render(<AuthForm mode="register" />); expect(screen.getByRole('link', { name: /privacy/i })).toHaveAttribute('href', '/privacy');
 });
+it('asks new people, but not returning ones, to confirm they are 18 or older', () => {
+  render(<AuthForm mode="register" />); const box = screen.getByRole('checkbox', { name: /18 or older/i });
+  expect(box).toBeRequired(); expect(box).not.toBeChecked(); cleanup();
+  render(<AuthForm mode="login" />); expect(screen.queryByRole('checkbox')).toBeNull();
+});
 it('deletes with the password, and shows the reason when refused', async () => {
   mocks.firebase = false; const fetch = vi.fn(async () => Response.json({ error: 'Password is incorrect.' }, { status: 403 })); vi.stubGlobal('fetch', fetch);
   render(<DeleteAccountForm email="cook@example.com" />); type('Password', 'wrong-one'); fireEvent.submit(screen.getByLabelText('Password').closest('form')!);

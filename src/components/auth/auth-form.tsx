@@ -31,6 +31,7 @@ export function AuthForm({ mode }: { mode: 'login' | 'register' }) {
     <label>Email<input name="email" type="email" autoComplete="email" required maxLength={254} /></label>
     <label>Password<input name="password" type="password" autoComplete={register ? 'new-password' : 'current-password'} required minLength={8} maxLength={72} aria-describedby="password-help" /></label>
     <p id="password-help" className="muted">Use at least 8 characters.</p>
+    {register && <label className="check"><input name="adult" type="checkbox" required /> I’m 18 or older</label>}
     {error && <p role="alert" className="error">{error}</p>}
     <button disabled={busy} type="submit">{busy ? 'Please wait…' : register ? 'Create account' : 'Sign in'}</button>
     {register ? <p className="muted">Before you join, read our <Link href="/privacy">privacy note</Link>.</p> : <p><Link href="/forgot-password">Forgot your password?</Link></p>}
