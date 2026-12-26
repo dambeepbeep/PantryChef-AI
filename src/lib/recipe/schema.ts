@@ -23,4 +23,7 @@ export const recipeOutput = z.object({
 export type GenerateRecipeInput = z.infer<typeof generateInput>;
 export type RecipeOutput = z.infer<typeof recipeOutput>;
 export function parseRecipeOutput(value: unknown) { return recipeOutput.parse(value); }
-export type RecipeDetail = RecipeOutput & { id: number | string; servings: number; language: string; createdAt: string; safety?: SafetyChecks };
+export type RecipeDetail = RecipeOutput & { id: number | string; servings: number; language: string; createdAt: string; safety?: SafetyChecks; favourite?: boolean };
+export type RecipeSummary = { id: number | string; title: string; cookMinutes: number; servings: number; createdAt: string; favourite: boolean };
+export type RecipePage = { recipes: RecipeSummary[]; older?: string };
+export const recipePageSize = 20;

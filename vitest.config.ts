@@ -14,6 +14,8 @@ export default defineConfig({
     environment: "jsdom",
     // Other checkouts of this project have their own copies of the tests.
     exclude: [...configDefaults.exclude, "**/.worktrees/**", "tests/e2e/**"],
+    // Password hashing and child processes are slow when test files run side by side.
+    testTimeout: 20_000,
     globals: true,
     setupFiles: ["./tests/setup.ts"]
   }
