@@ -11,6 +11,7 @@ export async function POST(request: Request) {
   if (!user) return Response.json({ error: 'Please sign in to generate a recipe.' }, { status: 401 });
   const origin = request.headers.get('origin');
   if (origin && origin !== new URL(request.url).origin) return Response.json({ error: 'Request not allowed.' }, { status: 403 });
+  if (!user.emailVerified) return Response.json({ error: 'Please confirm your email before creating a recipe. Refresh the page if you already have.' }, { status: 403 });
   let body;
   try { body = await request.json(); } catch { return Response.json({ error: 'Please check your ingredients and preferences.' }, { status: 400 }); }
   const parsed = generateInput.safeParse(body);
@@ -23,7 +24,10 @@ export async function POST(request: Request) {
   let reservation;
   try { reservation = await reserveRecipe(user.id); }
   catch { return Response.json({ error: 'Recipe service is temporarily unavailable. Please try again.' }, { status: 503 }); }
-  if (!reservation) return Response.json({ error: `You’ve used today’s ${dailyLimit()} recipes. Come back tomorrow for more.` }, { status: 429 });
+  if ('reached' in reservation) {
+    const error = reservation.reached === 'app' ? 'PantryChef has made all its recipes for today. Please come back tomorrow.' : `You’ve used today’s ${dailyLimit()} recipes. Come back tomorrow for more.`;
+    return Response.json({ error }, { status: 429 });
+  }
   try {
     const recipe = await generateRecipe(parsed.data);
     const saved = await saveRecipe(user.id, parsed.data, recipe);

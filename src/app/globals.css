@@ -33,6 +33,7 @@ p { margin: 0 0 16px; } .muted { color: var(--muted); } .error { color: var(--ne
 .auth-form { margin-top: 32px; display: grid; gap: 16px; }
 .auth-form label { display: grid; gap: 8px; font-size: 14px; font-weight: 500; }
 .auth-form input { width: 100%; min-height: 44px; border: 1px solid var(--control); border-radius: 8px; background: var(--ground); color: var(--text); padding: 8px 12px; }
+.auth-form .check { display: flex; align-items: center; gap: 12px; min-height: 44px; } .auth-form .check input { width: 20px; min-height: 20px; height: 20px; padding: 0; accent-color: var(--accent); }
 .auth-form p { font-size: 14px; margin: 0; } .auth-form a { color: var(--accent); }
 .workspace { display: grid; grid-template-columns: 224px minmax(0, 1fr); min-height: 100svh; }
 .workspace aside { padding: 32px 20px; background: var(--surface); } nav { margin: 40px 0; } nav a { display: block; padding: 12px; }
@@ -56,6 +57,7 @@ fieldset { border: 0; padding: 0; margin: 0; min-width: 0; }
 h3 { font-size: 16px; font-weight: 600; margin: 24px 0 12px; } .kitchen-note h3 { margin-top: 0; }
 .safety-note { margin: 16px 0; padding: 16px 20px; background: var(--ground); border: 1px solid var(--negative); border-radius: 8px; } .safety-note h3 { margin: 0 0 8px; color: var(--negative); } .safety-note p { margin: 0 0 8px; font-size: 14px; } .safety-note p:last-child { margin: 0; }
 .saved-recipe { max-width: 720px; } nav a[aria-current] { font-weight: 600; }
+.prose { max-width: 720px; } .prose h2 { font-size: 20px; margin: 32px 0 8px; } .prose ul { list-style: disc; padding-left: 24px; margin: 0 0 16px; } .prose a { color: var(--accent); text-decoration: underline; } .account-panel { max-width: 560px; } .account-panel h2:first-child { margin-top: 0; } main.canvas > a.wordmark { color: inherit; text-decoration: none; } .danger { background: var(--negative); }
 .recipe-views { display: flex; gap: 8px; margin: 0 0 16px; } .recipe-views a { text-decoration: none; border-radius: 999px; padding: 10px 20px; } .recipe-views a[aria-current] { background: var(--surface); }
 .canvas > a, .canvas .panel > a, .recipe-list a, .recipe-paging a { color: var(--accent); text-decoration: underline; }
 .recipe-list { list-style: none; padding: 0; margin: 0; } .recipe-list li { display: grid; gap: 4px; padding: 16px 0; border-bottom: 1px solid var(--control); overflow-wrap: anywhere; } .recipe-list a { font-size: 18px; font-weight: 500; } .recipe-list .muted { font-size: 14px; }

@@ -1,7 +1,7 @@
 // @vitest-environment node
 import { afterAll, expect, it, vi } from 'vitest';
 const state = vi.hoisted(() => ({ user: null as null | { id: number }, invalid: false, unavailable: false, recipeErrorCode: undefined as undefined | string }));
-vi.mock('@/lib/session', () => ({ getSessionUser: async () => { if (state.unavailable) throw new Error('service offline'); return state.user; } }));
+vi.mock('@/lib/session', () => ({ getSessionUser: async () => { if (state.unavailable) throw new Error('service offline'); return state.user && { ...state.user, emailVerified: true }; } }));
 vi.mock('@/lib/recipe/gemini', () => ({ generateRecipe: async () => {
   if (state.recipeErrorCode) throw Object.assign(new Error('recipe provider unavailable'), { code: state.recipeErrorCode });
   return state.invalid ? {} : { title: 'Egg rice', story: 'Pantry supper.', cookMinutes: 15, caloriesPerServing: 300, ingredients: [{ name: 'rice', quantity: '1 cup', isFromUser: true }], steps: ['Cook the rice.'], chefTips: ['Serve hot.'] };
